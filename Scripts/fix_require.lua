@@ -30,7 +30,7 @@
 -- Put the folder name for your pack here
 local PACK_FOLDER_NAME = "demo_tapes"
 -- If you have published your pack on steam, put your Steam ID here so require will work when installed from the workshop
-local PACK_STEAM_ID = -1
+local PACK_STEAM_ID = 3624137877
 -- Put in Steam IDs for your dependencies.
 -- If you have them locally, put the string for your dependency's folder name
 local DEPENDENCY_IDS = {
