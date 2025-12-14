@@ -1,5 +1,7 @@
 # Demo Tapes
 
+![Cover art](./assets/artwork/demo_tapes_unfinished_landscape.jpg)
+
 Demo Tapes was meant to be a pack written for Open Hexagon 2.1.7. It was my first original content that I was making in a long time. Demo Tapes also was meant to serve as a blueprint and working proof of concept that would lay out a lot of the ground work for a future Lua-based engine in Baumm's rewrite of the game, utilizing the `pseudogame` library and building a custom engine on top of it to showcase concepts not possible to achieve in the current engine (unless you do what I do right here, or heavily abuse shaders). The concepts were meant to add new features and tools to easily be utilized by future pack developers.
 
 If you downloaded this from the Steam Workshop, then I'm sure you've already some of the basics regarding this pack. If you are reading this on my GitHub, then a couple things to know:
@@ -9,6 +11,8 @@ If you downloaded this from the Steam Workshop, then I'm sure you've already som
 - Please feel free to read the Lua code. While my custom engine implementation consists of many moving parts, you may find a couple of modules useful to incorporate into your own level packs.
 
 ## Custom Engine
+
+![All of the modules for the custom engine](./assets/custom_engine_modules.png)
 
 One of the main motivations for me to make this pack was the opportunity to use the power of pseudogame to basically create my own Open Hexagon engine. Take a look into my level script and you will quickly realize that a level script in Demo Tapes looks nothing like a regular level script. This is on purpose.
 
@@ -61,6 +65,8 @@ No more overcomplications with "perfect" functions. Pattern construction and spa
 <u>*How do you fix the despawning issue?*</u> One issue with Baumm's implementation of a spatial pattern system is that lengthier patterns will not spawn properly as the distance pointer will exceed the despawn distance. This is because the despawn distance is a fixed value, like the spawn distance. In my pattern system, I solved this issue by "parenting" the despawn pointer to the distance pointer; the despawn pointer will always be X pixels behind the distance pointer. This distance can easily be configurable to your liking. Now you should only worry about despawning issues when pushing the distance pointer *forward* (which you shouldn't be doing often, and don't worry, my engine throws an error when this happens).
 
 ### Fully 3D Visuals
+
+![Fresh Eyes](./assets/fresh_eyes.jpg)
 
 Open Hexagon, I think it's time for you to meet the third dimension. Granted, I am not the first to accomplish this. Epie accomplished a shader-based approach for 3D visuals. Baum wrote a quick and dirty implementation of 3D in a pseudogame example level. I say quick and dirty, because it only does the bare basics and does a couple of things wrong (which she says was done on purpose. Why?)
 
