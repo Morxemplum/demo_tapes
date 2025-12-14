@@ -73,6 +73,10 @@ local DIR_SEP = package.config:sub(1, 1)
 -- Reimplement searchpath, as the engine nukes this function.
 if searchpath == nil then
     function searchpath(name, path)
+        -- Workshop IDs will be passed in as a direct number type, breaking the function. We need to cast it to a string.
+        if type(name) == "number" then
+            name = tostring(name)
+        end
         -- Clear our err_table, if any error messages exist
         for k in pairs(err_table) do
             err_table[k] = nil
