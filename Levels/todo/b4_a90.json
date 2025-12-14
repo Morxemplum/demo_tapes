@@ -1,0 +1,12 @@
+{
+    "id": "b_a90",
+    "name": "A-90",
+    "description": "Whenever he is here, don't make a single movement.\n\n(Inspired by the horror game \"Doors\")",
+    "author": "Morxemplum",
+    "menuPriority": 104,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

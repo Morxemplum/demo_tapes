@@ -1,0 +1,12 @@
+{
+    "id": "b_multithreaded",
+    "name": "Multithreaded",
+    "description": "There's no bug in this level, it's a bug in your skill.\n\n(Complete remake of Exschwasion's \"The Motions\")",
+    "author": "Morxemplum",
+    "menuPriority": 103,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

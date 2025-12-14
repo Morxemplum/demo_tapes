@@ -1,0 +1,12 @@
+{
+    "id": "doppler",
+    "name": "Doppler",
+    "description": "Going so fast that you're sound vibrates differently.\n\n(This level was an idea I had for Soliloquy/Synergy, but I scrapped it early on)",
+    "author": "Morxemplum",
+    "menuPriority": 5,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

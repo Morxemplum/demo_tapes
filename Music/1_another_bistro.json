@@ -1,0 +1,28 @@
+{
+    // Music data id
+    "id": "another_bistro",
+
+    // Music file
+    // https://www.newgrounds.com/audio/listen/1468495
+    // License: https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode
+    "file_name": "another_bistro.ogg",
+
+    // Music information
+    "name": "Another Bistro",
+    "album": "Single",
+
+    // Yes, THE Synthet
+    // Newgrounds: https://synthet7.newgrounds.com/
+    // Patreon: https://www.patreon.com/synthet7
+    // Spotify: https://open.spotify.com/artist/3NWKujJeRjMxBbdID2hDHw
+    // YouTube: https://www.youtube.com/@synthet7
+    "author": "Synthet",
+
+    // Segments
+    "segments":
+    [
+        { "time": 0.568 },
+        { "time": 36.586 },
+        { "time": 67.773 }
+    ]
+}

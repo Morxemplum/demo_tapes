@@ -1,0 +1,12 @@
+{
+    "id": "b_kelvin",
+    "name": "Kelvin",
+    "description": "Time moves when you move.\n\n(A loving tribute to Hexadorsip and Superhot)",
+    "author": "Morxemplum",
+    "menuPriority": 105,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

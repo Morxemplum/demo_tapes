@@ -1,0 +1,12 @@
+{
+    "id": "b_demake",
+    "name": "Demake",
+    "description": "I hate circles!\n\n(Pie Chart from Hexadorsip 4, but it's no longer a circle)",
+    "author": "Morxemplum",
+    "menuPriority": 102,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

@@ -1,0 +1,12 @@
+{
+    "id": "fresh_eyes",
+    "name": "Fresh Eyes",
+    "description": "Remaking a lot of the basics from scratch is putting on a new pair of eyes, and lets you see new things",
+    "author": "Morxemplum",
+    "menuPriority": 1,
+    "selectable": true,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

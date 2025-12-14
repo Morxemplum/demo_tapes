@@ -1,0 +1,12 @@
+{
+    "id": "broken_promises",
+    "name": "Broken Promises",
+    "description": "We could've done so much, but it seems you have given up",
+    "author": "Morxemplum",
+    "menuPriority": 6,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

@@ -1,0 +1,12 @@
+{
+    "id": "b_rhythm_hell",
+    "name": "Rhythm Hell",
+    "description": "\"No player really cares about music sync\"\n\"Polyrhythm from Exschwasion 4 already did it\"",
+    "author": "Morxemplum",
+    "menuPriority": 101,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

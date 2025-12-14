@@ -1,0 +1,12 @@
+{
+    "id": "improvise_adapt_overcome",
+    "name": "Improvise, Adapt, Overcome",
+    "description": "You can't hold onto grudges forever.",
+    "author": "Morxemplum",
+    "menuPriority": 3,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

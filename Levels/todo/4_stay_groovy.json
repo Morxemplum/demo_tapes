@@ -1,0 +1,12 @@
+{
+    "id": "stay_groovy",
+    "name": "Stay Groovy",
+    "description": "Let me show you the power of the funk. Don't get lost in the music!",
+    "author": "Morxemplum",
+    "menuPriority": 4,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

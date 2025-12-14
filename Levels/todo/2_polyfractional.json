@@ -1,0 +1,12 @@
+{
+    "id": "polyfractional",
+    "name": "Polyfractional",
+    "description": "After all of this time, we have finally come full circle (except this isn't a circle level)",
+    "author": "Morxemplum",
+    "menuPriority": 2,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}

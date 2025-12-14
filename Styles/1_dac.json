@@ -1,0 +1,56 @@
+{
+
+    "id": "synthet_dac",
+
+    // Hue options
+    "hue_min": 0,
+    "hue_max": 360,
+    "hue_ping_pong": false,
+    "hue_increment": 0.7,
+
+    // Pulse options
+    "pulse_min": 0.0,
+    "pulse_max": 1,
+    "pulse_increment": 0,
+
+    // Pseudo-3D effects. Set these to 0 as we have our own 3D system
+    "3D_depth": 0,
+    "3D_skew": 0,
+
+    // Main color
+    "main": {
+        "main": true,
+        "dynamic": false,
+        "value": [170, 171, 172, 255],
+        "pulse": [0, 0, 0, 0] 
+    },
+
+    // Center polygon color
+    "cap_color": {"legacy": false , "dynamic": false, "value": [255, 255, 255, 255]},
+
+    // Text color
+    "text_color": {"value": [255, 255, 255, 255]},
+
+    // Wall color
+    // (Though keep in mind for this style there will be multiple wall colors in the Lua)
+    "wall_color": {"dynamic": false, "value": [27, 206, 110, 255]},
+
+    // Player color
+    "player_color": {"value": [255, 255, 255, 255]},
+
+    // Background colors. Array of colors that are going to be applied to the
+    // background, in an alternate fashion.
+    "colors":
+    [
+        {
+            "dynamic": false,
+            "value": [34, 65, 76, 255],
+            "pulse": [-18, -33, -38, 0]
+        },
+        {
+            "dynamic": false,
+            "value": [44, 71, 83, 255], 
+            "pulse": [35, 59, 70, 0]
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "id": "b_fuck_you",
+    "name": "Fuck You",
+    "description": "Average competitive level",
+    "author": "Morxemplum",
+    "menuPriority": 106,
+    "selectable": false,
+    "styleId": "synthet_dac",
+    "musicId": "another_bistro",
+    "luaFile": "Scripts/Levels/fresh_eyes.lua",
+    "difficultyMults": []
+}
