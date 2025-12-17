@@ -70,9 +70,14 @@ local err_table = {}
 -- Make sure the directory separator is OS-agnostic
 local DIR_SEP = package.config:sub(1, 1)
 
+-- Windows will error when you try to io.open a directory. So instead, try and open the pack.json file instead for directory validation.
+local IS_WINDOWS = (DIR_SEP == "\\")
+local pack_search_paths_windows = {"./Packs/?/pack.json", "../../workshop/content/1358090/?/pack.json"}
+
 -- Reimplement searchpath, as the engine nukes this function.
 if searchpath == nil then
-    function searchpath(name, path)
+    function searchpath(name, path, windows_dir)
+        windows_dir = windows_dir or false
         -- Workshop IDs will be passed in as a direct number type, breaking the function. We need to cast it to a string.
         if type(name) == "number" then
             name = tostring(name)
@@ -89,7 +94,12 @@ if searchpath == nil then
             local f = io.open(f_name, "r")
             if f then
                 f:close()
-                return f_name
+                if (windows_dir) then
+                    -- Strip "/pack.json", 10 characters in length
+                    return f_name:sub(1, -11)
+                else
+                    return f_name
+                end
             else
                 err_table[#err_table+1] = "\n\tno file '" .. f_name .. "'"
             end
@@ -123,7 +133,13 @@ end
 package.loaders = my_loaders
 
 local function pack_exists(name)
-    local path = searchpath(name, table.concat(pack_search_paths, ";"))
+    print("CHECK PACK EXISTS "..name)
+    local path
+    if (IS_WINDOWS) then
+        path = searchpath(name, table.concat(pack_search_paths_windows, ";"), true)
+    else
+        path = searchpath(name, table.concat(pack_search_paths, ";"))
+    end
     return path ~= nil
 end
 
@@ -152,7 +168,12 @@ local function generate_dependency_lut()
             error("Couldn't find dependency: "..dependency)
         end
 
-        local dep_path = searchpath(dependency, table.concat(pack_search_paths, ";"))
+        local dep_path
+        if (IS_WINDOWS) then
+            dep_path = searchpath(dependency, table.concat(pack_search_paths_windows, ";"), true)
+        else
+            dep_path = searchpath(dependency, table.concat(pack_search_paths, ";"))
+        end
         local pack_meta = io.open(dep_path..DIR_SEP.."pack.json", "r")
         local disambiguator, name
         if not pack_meta then
@@ -212,7 +233,12 @@ function RequireDependency(disambiguator, name, file_path, overwrite_globals)
 
     -- 1. Temporarily update our package.path to replace our pack location with the dependency's location
     -- This is needed if the dependency has require calls
-    local pack_path = searchpath(PACK_FOLDER_NAME, pack_search_paths[1]) or searchpath(PACK_STEAM_ID, pack_search_paths[2])
+    local pack_path
+    if (IS_WINDOWS) then
+        pack_path = searchpath(PACK_FOLDER_NAME, pack_search_paths_windows[1], true) or searchpath(PACK_STEAM_ID, pack_search_paths_windows[2], true)
+    else
+        pack_path = searchpath(PACK_FOLDER_NAME, pack_search_paths[1]) or searchpath(PACK_STEAM_ID, pack_search_paths[2])
+    end
     pack_path = pack_path..("/Scripts/?.lua"):gsub("/", DIR_SEP)
     for i = 1, #_PACKAGE_PATH do
         if _PACKAGE_PATH[i] == pack_path then
@@ -360,7 +386,12 @@ if not pack_exists(PACK_FOLDER_NAME) and not pack_exists(PACK_STEAM_ID) then
     error("Couldn't find your level pack. Did you make sure it matches the folder name?")
 else
     -- Take our pack's path and add it to package.path if it doesn't exist
-    local pack_path = searchpath(PACK_FOLDER_NAME, pack_search_paths[1]) or searchpath(PACK_STEAM_ID, pack_search_paths[2])
+    local pack_path
+    if (IS_WINDOWS) then
+        pack_path = searchpath(PACK_FOLDER_NAME, pack_search_paths_windows[1], true) or searchpath(PACK_STEAM_ID, pack_search_paths_windows[2], true)
+    else
+        pack_path = searchpath(PACK_FOLDER_NAME, pack_search_paths[1]) or searchpath(PACK_STEAM_ID, pack_search_paths[2])
+    end
     local pack_scripts = pack_path..("/Scripts/?.lua"):gsub("/", DIR_SEP)
     if not contains(_PACKAGE_PATH, pack_scripts) then
         _PACKAGE_PATH[#_PACKAGE_PATH + 1] = pack_scripts
